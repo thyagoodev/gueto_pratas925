@@ -123,7 +123,7 @@
       categoria: ["pulseiras-masculinas", "pulseiras-femininas"],
       preco: 85.00,
       estoque: 1,
-      imagem: "",
+      imagem: "img/pulseira-3-trevos-brancos.jpg",
       descricao: "Pulseira em prata 925 italiana com 3 trevos brancos."
     }
   ];
