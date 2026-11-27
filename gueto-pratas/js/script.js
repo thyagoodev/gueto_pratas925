@@ -137,11 +137,13 @@
    
    /* ---------------- PESQUISA ---------------- */
    $("#btnBusca").addEventListener("click", () => {
-     $("#searchBar").classList.toggle("open");
-     if ($("#searchBar").classList.contains("open")) setTimeout(() => $("#searchInput").focus(), 300);
+     const aberto = $("#searchBar").classList.toggle("open");
+     $("#btnBusca").setAttribute("aria-expanded", aberto);
+     if (aberto) setTimeout(() => $("#searchInput").focus(), 300);
    });
    $("#searchClose").addEventListener("click", () => {
      $("#searchBar").classList.remove("open");
+     $("#btnBusca").setAttribute("aria-expanded", "false");
      $("#searchInput").value = "";
      termoBusca = "";
      renderProdutos();
@@ -307,8 +309,8 @@
      const mensagem =
        "Olá! Vim pelo site da GUETO PRATAS e gostaria de realizar o seguinte pedido:\n\n" +
        linhas.join("\n") +
-       `\n\n*Total: ${formatar(totalValor())}*\n\n` +
-       "Gostaria de combinar a forma de pagamento e a entrega.\n\nNome:\nCidade/CEP:";
+       `\n\n*Subtotal dos produtos (frete não incluso): ${formatar(totalValor())}*\n\n` +
+       "Frete, prazo e formas de pagamento serão confirmados pelo atendimento após informar o CEP.\n\nNome:\nCidade/CEP:";
    
      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`, "_blank");
    });
@@ -319,6 +321,11 @@
    function abrirModal(id) {
      const p = buscarProduto(id);
      qtdModal = 1;
+     const destaques = p.destaques || [
+       "Prata 925 italiana legítima",
+       "Garantia vitalícia na cor",
+       "Entrega para todo o Brasil"
+     ];
      $("#modalContent").innerHTML = `
        ${imgTag(p.imagem, p.nome)}
        <div class="modal__info">
@@ -326,11 +333,7 @@
          <h3>${p.nome}</h3>
          <div class="price">${precoHTML(p)}</div>
          <p>${p.descricao}</p>
-         <ul>
-           <li>Prata 925 italiana legítima</li>
-           <li>Garantia vitalícia na cor</li>
-           <li>Entrega para todo o Brasil</li>
-         </ul>
+         <ul>${destaques.map((item) => `<li>${item}</li>`).join("")}</ul>
          <div class="modal__qty">
            <div class="qty">
              <button id="mMenos" aria-label="Diminuir">−</button>

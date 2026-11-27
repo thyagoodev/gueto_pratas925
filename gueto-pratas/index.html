@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,14 +20,14 @@
 
       <nav class="nav" id="nav">
         <a href="#inicio" class="nav__link">Início</a>
-        <a href="#produtos" class="nav__link">Categorias</a>
-        <a href="#categorias" class="nav__link">Produtos</a>
+        <a href="#categorias" class="nav__link">Categorias</a>
+        <a href="#produtos" class="nav__link">Produtos</a>
         <a href="#sobre" class="nav__link">Sobre nós</a>
         <a href="#contato" class="nav__link">Contato</a>
       </nav>
 
       <div class="header__icons">
-        <button class="icon-btn" id="btnBusca" aria-label="Pesquisar">
+        <button class="icon-btn" id="btnBusca" aria-label="Pesquisar" aria-expanded="false" aria-controls="searchBar">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
         <button class="icon-btn" id="btnCarrinho" aria-label="Carrinho">
@@ -116,16 +117,16 @@
         </div>
         <div class="about__text">
           <p class="section__tag">Sobre nós</p>
-          <h2 class="section__title">MAIS QUE ACESSÓRIOS, UM ESTILO.</h2>
+          <h2 class="section__title">QUALIDADE E ELEGÂNCIA EM CADA PEÇA.</h2>
           <p>Há mais de 3 anos trabalhamos com a comercialização de prata 925, sempre buscando oferecer qualidade, confiança e peças que combinam com o estilo de cada cliente.</p>
           <p>Confiamos em nossos clientes e acreditamos que uma boa relação é construída com respeito e transparência.</p>
           <p>Aceitamos todos os tipos de pagamento e realizamos entregas para qualquer região, levando nossos produtos até você.</p>
           <p><strong>GUETO 925</strong></p>
           <ul class="about__list">
-            <li>Prata 925 italiana</li>
+            <li>Pratas 925 italianas</li>
             <li>Garantia vitalícia na cor</li>
             <li>Atendimento personalizado</li>
-            <li>Entrega para todo o Brasil</li>
+            <li>Entregamos para todo o Brasil</li>
           </ul>
         </div>
       </div>
@@ -187,6 +188,7 @@
     <div class="cart__foot">
       <div class="cart__row"><span>Itens</span><span id="cartQty">0</span></div>
       <div class="cart__row cart__row--total"><span>Subtotal</span><span id="cartTotal">R$ 0,00</span></div>
+      <p class="cart__shipping-note">Frete não incluso. O valor do frete e o prazo de entrega são confirmados pelo WhatsApp após informar o CEP.</p>
       <button class="btn btn--dark btn--block" id="btnFinalizar">FINALIZAR PEDIDO</button>
       <button class="btn btn--outline-dark btn--block" id="btnContinuar">CONTINUAR COMPRANDO</button>
       <button class="cart__clear" id="btnLimpar">Esvaziar carrinho</button>

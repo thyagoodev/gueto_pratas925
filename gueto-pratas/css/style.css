@@ -34,6 +34,7 @@
   button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
   ul { list-style: none; }
   svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
    
   .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
    
@@ -309,6 +310,7 @@
   .cart__foot { padding: 20px 24px 24px; border-top: 1px solid var(--cinza-claro); background: var(--off); display: grid; gap: 10px; }
   .cart__row { display: flex; justify-content: space-between; font-size: .88rem; }
   .cart__row--total { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+  .cart__shipping-note { color: #555; font-size: .76rem; line-height: 1.5; }
   .cart__clear { font-size: .75rem; color: var(--cinza); text-decoration: underline; margin-top: 2px; }
   .cart__clear:hover { color: var(--preto); }
    
@@ -433,9 +435,10 @@
   .hero__subtitle, .hero__text, .hero__content .btn { animation: fadeUp .9s ease 2.1s both; }
    
   @media (prefers-reduced-motion: reduce) {
-    .glogo *, .glogo *::after, .hero__overlay { animation: none !important; }
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
     .glogo--espera > * { opacity: 1; }
-    .hero__subtitle, .hero__text, .hero__content .btn { animation: none; }
+    .reveal { opacity: 1; transform: none; }
   }
    
   /* Animação ao rolar */
@@ -483,7 +486,12 @@
     .products { gap: 12px; }
     .product__body { padding: 14px; }
     .product__name { font-size: 1.1rem; }
-    .product__desc { display: none; }
+    .product__desc {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
     .product__price { font-size: 1rem; margin-bottom: 12px; }
     .product__actions { grid-template-columns: 1fr; }
     .btn-details { width: 100%; height: 38px; }
