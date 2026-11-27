@@ -125,5 +125,16 @@
       estoque: 1,
       imagem: "img/pulseira-3-trevos-brancos.jpg",
       descricao: "Pulseira em prata 925 italiana com 3 trevos brancos."
+    },
+
+    // ---------- LIMPEZA ----------
+    {
+      id: 10,
+      nome: "Limpa Prata 35ML",
+      categoria: "limpeza",
+      preco: 23.00,
+      estoque: 1,
+      imagem: "",
+      descricao: "Limpa prata de 35 ml para higienização e conservação de peças em prata 925."
     }
   ];
